@@ -1,0 +1,32 @@
+# ===== Vivado 构建产物 =====
+.Xil/
+*.cache/
+*.hw/
+*.sim/
+*.runs/
+*.gen/
+*.ip_user_files/
+*.jou
+*.log
+*.str
+vivado_pid*.str
+vivado*.backup.*
+*.wdb
+webtalk*.jou
+webtalk*.log
+
+# ===== 仿真/Verilator 产物 =====
+obj_dir/
+waveform/
+*.vcd
+meminit.bin
+
+# ===== Office 临时锁文件 =====
+~$*
+
+# ===== 操作系统垃圾 =====
+.DS_Store
+Thumbs.db
+
+# 说明：src/rtl/ip 下的 Xilinx IP 生成文件（*_sim_netlist.v、simulation/ 等）予以保留，
+#       以便克隆后可直接在 Vivado 中打开与仿真。

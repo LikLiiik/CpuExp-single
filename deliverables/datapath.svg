@@ -1,239 +1,282 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Consolas, 'Microsoft YaHei', monospace">
+<svg xmlns="http://www.w3.org/2000/svg" width="2060" height="1060" viewBox="0 0 2060 1060" font-family="'Microsoft YaHei','SimHei',Arial,sans-serif">
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L8,3 L0,6 z" fill="#333"/>
-    </marker>
-    <marker id="arrowCtl" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L8,3 L0,6 z" fill="#c0392b"/>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#111"/>
     </marker>
     <style>
-      .comp  { fill:#eaf2fb; stroke:#2c5c8f; stroke-width:2; }
-      .mux   { fill:#fdf0d5; stroke:#b8860b; stroke-width:2; }
-      .mem   { fill:#e8f8ef; stroke:#1e8449; stroke-width:2; }
-      .ctl   { fill:#fdecec; stroke:#c0392b; stroke-width:2; }
-      .title { font-size:15px; font-weight:bold; fill:#1a1a1a; }
-      .port  { font-size:11px; fill:#333; }
-      .lbl   { font-size:11px; fill:#1f4e79; }
-      .clbl  { font-size:10px; fill:#c0392b; }
-      .wire  { fill:none; stroke:#333; stroke-width:1.6; marker-end:url(#arrow); }
-      .cwire { fill:none; stroke:#c0392b; stroke-width:1.2; stroke-dasharray:5 4; marker-end:url(#arrowCtl); }
-      .stage { font-size:13px; font-weight:bold; fill:#7f8c8d; }
+      .box  { fill:#fff; stroke:#111; stroke-width:1.7; }
+      .dash { fill:#fff; stroke:#111; stroke-width:1.5; stroke-dasharray:7 5; }
+      .mux  { fill:#fff; stroke:#111; stroke-width:1.7; }
+      .name { font-size:19px; font-weight:bold; fill:#111; }
+      .port { font-size:13px; fill:#111; }
+      .bit  { font-size:12.5px; fill:#111; }
+      .cn   { font-size:14px; fill:#111; }
+      .dp   { fill:none; stroke:#111; stroke-width:1.5; marker-end:url(#arrow); }
+      .dpl  { fill:none; stroke:#111; stroke-width:1.5; }
+      .ct   { fill:none; stroke:#c02020; stroke-width:1.3; stroke-dasharray:6 4; marker-end:url(#arrowr); }
+      .ctl  { fill:none; stroke:#c02020; stroke-width:1.3; stroke-dasharray:6 4; }
+      .csig { font-size:12px; fill:#c02020; }
+      .dot  { fill:#111; }
+      .foot { font-size:13px; fill:#555; }
     </style>
+    <marker id="arrowr" markerWidth="10" markerHeight="10" refX="7.5" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#c02020"/>
+    </marker>
   </defs>
 
-  <!-- Title -->
-  <text x="700" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">miniRV 单周期 CPU 数据通路图 (cpu_core)</text>
+  <text x="1030" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#111">miniRV 单周期 CPU 数据通路图（与 cpu_core.v 一致；黑=数据通路，红虚线=控制信号）</text>
 
-  <!-- stage banners -->
-  <text x="90"  y="60" class="stage">IF 取指</text>
-  <text x="380" y="60" class="stage">ID 译码</text>
-  <text x="760" y="60" class="stage">EX 执行</text>
-  <text x="1050" y="60" class="stage">MEM 访存</text>
-  <text x="1280" y="60" class="stage">WB 写回</text>
+  <!-- ===== Inst_ROM ===== -->
+  <rect class="dash" x="40" y="160" width="150" height="140" rx="2"/>
+  <text class="name" x="115" y="150" text-anchor="middle">Inst_ROM</text>
+  <text class="cn" x="58" y="205">指令</text>
+  <text class="cn" x="58" y="268">取指地址</text>
 
-  <!-- ============ IF ============ -->
-  <!-- PC -->
-  <rect class="comp" x="40" y="120" width="90" height="60" rx="6"/>
-  <text class="title" x="85" y="155" text-anchor="middle">PC</text>
-  <text class="port"  x="85" y="172" text-anchor="middle">程序计数器</text>
+  <!-- ===== NPC ===== -->
+  <rect class="box" x="130" y="450" width="115" height="210" rx="2"/>
+  <text class="name" x="187" y="440" text-anchor="middle">NPC</text>
+  <text class="port" x="138" y="494">pc</text>
+  <text class="port" x="138" y="526">op</text>
+  <text class="port" x="138" y="558">br</text>
+  <text class="port" x="138" y="590">offset</text>
+  <text class="port" x="138" y="622">aluc</text>
+  <text class="port" x="237" y="494" text-anchor="end">npc</text>
+  <text class="port" x="237" y="584" text-anchor="end">pc4</text>
 
-  <!-- Inst_ROM -->
-  <rect class="mem" x="40" y="230" width="110" height="70" rx="6"/>
-  <text class="title" x="95" y="262" text-anchor="middle">Inst_ROM</text>
-  <text class="port"  x="95" y="282" text-anchor="middle">指令存储器</text>
+  <!-- ===== PC ===== -->
+  <rect class="box" x="300" y="480" width="100" height="120" rx="2"/>
+  <text class="name" x="350" y="470" text-anchor="middle">PC</text>
+  <text class="port" x="308" y="519">rst</text>
+  <text class="port" x="308" y="554">npc</text>
+  <text class="port" x="392" y="529" text-anchor="end">pc</text>
+  <text class="port" x="350" y="592" text-anchor="middle">clk</text>
 
-  <!-- NPC -->
-  <rect class="comp" x="40" y="360" width="110" height="90" rx="6"/>
-  <text class="title" x="95" y="392" text-anchor="middle">NPC</text>
-  <text class="port"  x="95" y="412" text-anchor="middle">下条 PC</text>
-  <text class="port"  x="95" y="430" text-anchor="middle">op=npc_op</text>
+  <!-- ===== Controller ===== -->
+  <rect class="box" x="700" y="70" width="300" height="255" rx="2"/>
+  <text class="name" x="850" y="60" text-anchor="middle">Controller</text>
+  <text class="port" x="708" y="116">opcode</text>
+  <text class="port" x="708" y="154">funct3</text>
+  <text class="port" x="708" y="192">funct7</text>
+  <text class="port" x="992" y="104" text-anchor="end">sext_op</text>
+  <text class="port" x="992" y="130" text-anchor="end">npc_op</text>
+  <text class="port" x="992" y="156" text-anchor="end">alu_op</text>
+  <text class="port" x="992" y="182" text-anchor="end">alua_sel</text>
+  <text class="port" x="992" y="208" text-anchor="end">alub_sel</text>
+  <text class="port" x="992" y="234" text-anchor="end">ram_r_op</text>
+  <text class="port" x="992" y="260" text-anchor="end">ram_w_op</text>
+  <text class="port" x="760" y="318">rf_wsel</text>
+  <text class="port" x="862" y="318">rf_we</text>
+  <!-- ===== inst field bus (vertical rail at x=640) ===== -->
+  <line class="dpl" x1="640" y1="112" x2="640" y2="712"/>
+  <text class="bit" x="648" y="730">inst[31:0]</text>
+  <text class="bit" x="694" y="108" text-anchor="end">6:0</text>
+  <text class="bit" x="694" y="146" text-anchor="end">14:12</text>
+  <text class="bit" x="694" y="184" text-anchor="end">31:25</text>
+  <text class="bit" x="754" y="486" text-anchor="end">19:15</text>
+  <text class="bit" x="754" y="524" text-anchor="end">24:20</text>
+  <text class="bit" x="754" y="562" text-anchor="end">11:7</text>
+  <text class="bit" x="754" y="700" text-anchor="end">31:7</text>
 
-  <!-- ============ ID ============ -->
-  <!-- inst decode bus -->
-  <rect x="300" y="230" width="150" height="70" rx="6" fill="#f2f2f2" stroke="#555" stroke-width="1.5"/>
-  <text class="title" x="375" y="258" text-anchor="middle">IN.inst</text>
-  <text class="port"  x="375" y="277" text-anchor="middle">指令字 [31:0]</text>
-  <text class="port"  x="375" y="293" text-anchor="middle">译码字段抽取</text>
+  <!-- ===== RF ===== -->
+  <rect class="box" x="760" y="452" width="160" height="205" rx="2"/>
+  <text class="name" x="840" y="444" text-anchor="middle">RF</text>
+  <text class="port" x="768" y="490">rR1</text>
+  <text class="port" x="768" y="528">rR2</text>
+  <text class="port" x="768" y="566">wR</text>
+  <text class="port" x="768" y="602">we</text>
+  <text class="port" x="768" y="638">wD</text>
+  <text class="port" x="912" y="500" text-anchor="end">rD1</text>
+  <text class="port" x="912" y="584" text-anchor="end">rD2</text>
+  <text class="port" x="840" y="650" text-anchor="middle">clk</text>
 
-  <!-- Controller -->
-  <rect class="ctl" x="300" y="120" width="230" height="70" rx="6"/>
-  <text class="title" x="415" y="150" text-anchor="middle" fill="#c0392b">Controller 控制器</text>
-  <text class="clbl" x="415" y="170" text-anchor="middle">in: opcode[6:0] funct3[14:12] funct7[31:25]</text>
-  <text class="clbl" x="415" y="184" text-anchor="middle">out: npc_op/sext_op/alu_op/alua_sel/alub_sel/rf_wsel/ram_*/rf_we</text>
+  <!-- ===== SEXT ===== -->
+  <rect class="box" x="760" y="695" width="160" height="100" rx="2"/>
+  <text class="name" x="840" y="687" text-anchor="middle">SEXT</text>
+  <text class="port" x="768" y="733">imm</text>
+  <text class="port" x="768" y="773">op</text>
+  <text class="port" x="912" y="753" text-anchor="end">ext</text>
 
-  <!-- RF -->
-  <rect class="comp" x="300" y="360" width="150" height="120" rx="6"/>
-  <text class="title" x="375" y="388" text-anchor="middle">RF 寄存器堆</text>
-  <text class="port" x="312" y="412">rR1=inst[19:15]</text>
-  <text class="port" x="312" y="430">rR2=inst[24:20]</text>
-  <text class="port" x="312" y="448">wR =inst[11:7]</text>
-  <text class="port" x="312" y="466">we =rf_we1  → rD1/rD2</text>
+  <!-- ===== WB 4:1 MUX (out aligns to RF.wD y=632) ===== -->
+  <polygon class="mux" points="595,588 635,608 635,700 595,720"/>
+  <text class="port" x="615" y="650" text-anchor="middle" font-size="11">WB</text>
+  <text class="port" x="615" y="666" text-anchor="middle" font-size="11">4:1</text>
+  <text class="bit" x="591" y="602" text-anchor="end">0 ALU.c</text>
+  <text class="bit" x="591" y="632" text-anchor="end">1 NPC.pc4</text>
+  <text class="bit" x="591" y="662" text-anchor="end">2 SEXT.ext</text>
+  <text class="bit" x="591" y="692" text-anchor="end">3 MEXT.ext</text>
 
-  <!-- SEXT -->
-  <rect class="comp" x="300" y="520" width="150" height="70" rx="6"/>
-  <text class="title" x="375" y="548" text-anchor="middle">SEXT 立即数扩展</text>
-  <text class="port" x="375" y="567" text-anchor="middle">imm=inst[31:7]</text>
-  <text class="port" x="375" y="583" text-anchor="middle">op=sext_op → ext</text>
+  <!-- ===== ALU input MUX A ===== -->
+  <polygon class="mux" points="960,462 998,482 998,542 960,562"/>
+  <text class="port" x="955" y="482" text-anchor="end">0 rD1</text>
+  <text class="port" x="955" y="552" text-anchor="end">1 pc</text>
+  <text class="port" x="979" y="516" text-anchor="middle" font-size="11">A</text>
 
-  <!-- ============ EX ============ -->
-  <!-- MUX A -->
-  <polygon class="mux" points="620,380 660,395 660,455 620,470"/>
-  <text class="lbl" x="640" y="418" text-anchor="middle" font-size="10">MUX</text>
-  <text class="lbl" x="640" y="432" text-anchor="middle" font-size="10">A</text>
-  <text class="clbl" x="640" y="365" text-anchor="middle">alua_sel</text>
-  <text class="port" x="605" y="398" text-anchor="end">0:rf_rd1</text>
-  <text class="port" x="605" y="463" text-anchor="end">1:pc</text>
+  <!-- ===== ALU input MUX B ===== -->
+  <polygon class="mux" points="960,598 998,618 998,678 960,698"/>
+  <text class="port" x="955" y="618" text-anchor="end">0 rD2</text>
+  <text class="port" x="955" y="688" text-anchor="end">1 ext</text>
+  <text class="port" x="979" y="652" text-anchor="middle" font-size="11">B</text>
 
-  <!-- MUX B -->
-  <polygon class="mux" points="620,500 660,515 660,575 620,590"/>
-  <text class="lbl" x="640" y="538" text-anchor="middle" font-size="10">MUX</text>
-  <text class="lbl" x="640" y="552" text-anchor="middle" font-size="10">B</text>
-  <text class="clbl" x="640" y="485" text-anchor="middle">alub_sel</text>
-  <text class="port" x="605" y="518" text-anchor="end">0:rf_rd2</text>
-  <text class="port" x="605" y="583" text-anchor="end">1:ext</text>
+  <!-- ===== ALU ===== -->
+  <polygon class="box" points="1055,472 1125,472 1165,542 1165,598 1125,668 1055,668 1055,598 1082,570 1055,542"/>
+  <text class="name" x="1105" y="566" text-anchor="middle">ALU</text>
+  <text class="port" x="1068" y="504">a  op</text>
+  <text class="port" x="1068" y="642">b</text>
+  <text class="port" x="1160" y="550" text-anchor="end">c</text>
+  <text class="port" x="1160" y="598" text-anchor="end">br</text>
+  <text class="port" x="1105" y="688" text-anchor="middle" font-size="11">含乘/除 busy</text>
 
-  <!-- ALU -->
-  <rect class="comp" x="720" y="400" width="150" height="140" rx="6"/>
-  <text class="title" x="795" y="430" text-anchor="middle">ALU</text>
-  <text class="port" x="795" y="450" text-anchor="middle">(含乘 / 除法)</text>
-  <text class="port" x="732" y="472">a  (MUX A)</text>
-  <text class="port" x="732" y="490">b  (MUX B)</text>
-  <text class="port" x="732" y="508">op=alu_op</text>
-  <text class="port" x="732" y="526">→ c, br, busy</text>
+  <!-- ===== MREQ ===== -->
+  <rect class="box" x="1320" y="150" width="200" height="235" rx="2"/>
+  <text class="name" x="1420" y="142" text-anchor="middle">MREQ</text>
+  <text class="port" x="1328" y="192">ram_rop</text>
+  <text class="port" x="1328" y="230">ram_wop</text>
+  <text class="port" x="1328" y="292">ram_addr</text>
+  <text class="port" x="1328" y="342">ram_wdata</text>
+  <text class="port" x="1512" y="192" text-anchor="end">da_ren</text>
+  <text class="port" x="1512" y="230" text-anchor="end">da_wen</text>
+  <text class="port" x="1512" y="292" text-anchor="end">da_addr</text>
+  <text class="port" x="1512" y="342" text-anchor="end">da_wdata</text>
 
-  <!-- ============ MEM ============ -->
-  <!-- MREQ -->
-  <rect class="mem" x="1000" y="400" width="140" height="90" rx="6"/>
-  <text class="title" x="1070" y="428" text-anchor="middle">MREQ</text>
-  <text class="port" x="1012" y="448">addr = alu_c</text>
-  <text class="port" x="1012" y="465">wdata= rf_rd2</text>
-  <text class="port" x="1012" y="482">rop/wop → 总线</text>
+  <!-- ===== Data_RAM ===== -->
+  <rect class="dash" x="1590" y="150" width="135" height="235" rx="2"/>
+  <text class="name" x="1657" y="142" text-anchor="middle">Data_RAM</text>
+  <text class="cn" x="1598" y="196">读使能</text>
+  <text class="cn" x="1598" y="234">写使能</text>
+  <text class="cn" x="1598" y="296">访问地址</text>
+  <text class="cn" x="1598" y="346">写数据</text>
 
-  <!-- Data_RAM -->
-  <rect class="mem" x="1000" y="520" width="140" height="70" rx="6"/>
-  <text class="title" x="1070" y="548" text-anchor="middle">Data_RAM</text>
-  <text class="port" x="1070" y="567" text-anchor="middle">数据存储器</text>
-  <text class="port" x="1070" y="583" text-anchor="middle">daccess_*</text>
+  <!-- ===== MEXT ===== -->
+  <rect class="box" x="1320" y="480" width="200" height="140" rx="2"/>
+  <text class="name" x="1420" y="472" text-anchor="middle">MEXT</text>
+  <text class="port" x="1328" y="524">op</text>
+  <text class="port" x="1328" y="566">byte_offs</text>
+  <text class="port" x="1512" y="524" text-anchor="end">din</text>
+  <text class="port" x="1512" y="604" text-anchor="end">ext</text>
+  <text class="cn" x="1760" y="528">读数据</text>
 
-  <!-- MEXT -->
-  <rect class="mem" x="1000" y="620" width="140" height="70" rx="6"/>
-  <text class="title" x="1070" y="648" text-anchor="middle">MEXT</text>
-  <text class="port" x="1070" y="667" text-anchor="middle">读数据扩展</text>
-  <text class="port" x="1070" y="683" text-anchor="middle">din=rdata → ext</text>
+  <text class="foot" x="1030" y="1040" text-anchor="middle">注：乘/除法通过 alu_op 在 ALU 内部选择，is_mul/is_div 及 ld_st_flag/mul_div_flag 等多周期控制握手不属于数据通路，未在此图绘出。</text>
+  <!-- ===== PC distribution (rail x=460) ===== -->
+  <path class="dpl" d="M400,529 H460"/>
+  <circle class="dot" cx="460" cy="529" r="3.5"/>
+  <text class="bit" x="430" y="522" text-anchor="middle">pc</text>
+  <path class="dp" d="M460,529 V95 H30 V268 H40"/>
+  <path class="dp" d="M460,529 V835 H100 V494 H130"/>
+  <path class="dp" d="M460,529 V810 H940 V552 H960"/>
 
-  <!-- ============ WB ============ -->
-  <!-- WB MUX -->
-  <polygon class="mux" points="1240,400 1290,420 1290,540 1240,560"/>
-  <text class="lbl" x="1265" y="465" text-anchor="middle" font-size="10">WB</text>
-  <text class="lbl" x="1265" y="480" text-anchor="middle" font-size="10">MUX</text>
-  <text class="lbl" x="1265" y="495" text-anchor="middle" font-size="10">4:1</text>
-  <text class="clbl" x="1265" y="390" text-anchor="middle">rf_wsel / ld_st_flag</text>
-  <text class="port" x="1228" y="415" text-anchor="end">ALU.c</text>
-  <text class="port" x="1228" y="455" text-anchor="end">NPC.pc4</text>
-  <text class="port" x="1228" y="495" text-anchor="end">SEXT.ext</text>
-  <text class="port" x="1228" y="535" text-anchor="end">MEXT.ext</text>
+  <!-- ===== Inst_ROM 指令 -> inst bus ===== -->
+  <path class="dp" d="M190,200 H640"/>
+  <circle class="dot" cx="640" cy="200" r="3.5"/>
+  <text class="bit" x="400" y="192" text-anchor="middle">inst</text>
 
-  <!-- ============ WIRES ============ -->
-  <!-- PC -> Inst_ROM (pc as ifetch_addr) -->
-  <path class="wire" d="M85,180 L85,230"/>
-  <text class="lbl" x="92" y="208">pc</text>
+  <!-- ===== inst bus taps ===== -->
+  <path class="dp" d="M640,116 H700"/>
+  <path class="dp" d="M640,154 H700"/>
+  <path class="dp" d="M640,192 H700"/>
+  <circle class="dot" cx="640" cy="116" r="3.5"/>
+  <circle class="dot" cx="640" cy="154" r="3.5"/>
+  <circle class="dot" cx="640" cy="192" r="3.5"/>
+  <path class="dp" d="M640,486 H760"/>
+  <path class="dp" d="M640,524 H760"/>
+  <path class="dp" d="M640,562 H760"/>
+  <circle class="dot" cx="640" cy="486" r="3.5"/>
+  <circle class="dot" cx="640" cy="524" r="3.5"/>
+  <circle class="dot" cx="640" cy="562" r="3.5"/>
+  <path class="dpl" d="M640,712 V733"/>
+  <path class="dp" d="M640,733 H760"/>
 
-  <!-- Inst_ROM -> inst bus -->
-  <path class="wire" d="M150,265 L300,265"/>
-  <text class="lbl" x="200" y="258">inst</text>
+  <!-- ===== NPC.npc -> PC.npc ===== -->
+  <path class="dp" d="M245,494 H272 V554 H300"/>
+  <text class="bit" x="278" y="488">npc</text>
+  <!-- ===== NPC.pc4 -> WB in1 ===== -->
+  <path class="dp" d="M245,584 V855 H535 V632 H595"/>
 
-  <!-- inst bus -> Controller -->
-  <path class="wire" d="M375,230 L375,192"/>
-  <!-- inst bus -> RF -->
-  <path class="wire" d="M340,300 L340,360"/>
-  <text class="lbl" x="238" y="335">rs1/rs2/rd</text>
-  <!-- inst bus -> SEXT -->
-  <path class="wire" d="M410,300 L410,520"/>
-  <text class="lbl" x="415" y="510">imm</text>
+  <!-- ===== RF.rD1 -> MUX A in0 ===== -->
+  <path class="dp" d="M920,500 H945 V482 H960"/>
+  <!-- ===== RF.rD2 -> MUX B in0 + MREQ.ram_wdata ===== -->
+  <circle class="dot" cx="935" cy="584" r="3.5"/>
+  <path class="dpl" d="M920,584 H935"/>
+  <path class="dp" d="M935,584 V618 H960"/>
+  <path class="dp" d="M935,584 V430 H1300 V342 H1320"/>
+  <text class="bit" x="1120" y="424" text-anchor="middle">rf_rd2 (写数据)</text>
 
-  <!-- PC -> NPC -->
-  <path class="wire" d="M60,180 L60,360"/>
-  <text class="lbl" x="26" y="300">pc</text>
-  <!-- SEXT.ext -> NPC (offset) -->
-  <path class="wire" d="M300,560 L200,560 L200,405 L150,405"/>
-  <text class="lbl" x="205" y="480">offset=ext</text>
-  <!-- ALU.c/br -> NPC -->
-  <path class="wire" d="M720,455 L690,455 L690,700 L20,700 L20,430 L40,430"/>
-  <text class="lbl" x="330" y="694">aluc=alu_c / br</text>
-  <!-- NPC -> PC (npc) -->
-  <path class="wire" d="M150,375 L200,375 L200,130 L130,130"/>
-  <text class="lbl" x="205" y="150">npc</text>
+  <!-- ===== SEXT.ext distribution ===== -->
+  <circle class="dot" cx="945" cy="753" r="3.5"/>
+  <path class="dpl" d="M920,753 H945"/>
+  <path class="dp" d="M945,753 V688 H960"/>
+  <path class="dp" d="M945,753 V875 H85 V590 H130"/>
+  <circle class="dot" cx="515" cy="875" r="3.5"/>
+  <path class="dp" d="M515,875 V662 H595"/>
 
-  <!-- RF.rD1 -> MUX A(0) -->
-  <path class="wire" d="M450,405 L620,405"/>
-  <text class="lbl" x="470" y="398">rD1</text>
-  <!-- PC -> MUX A(1) -->
-  <path class="wire" d="M110,150 L250,150 L250,320 L575,320 L575,458 L620,458"/>
-  <text class="lbl" x="470" y="314">pc</text>
-  <!-- RF.rD2 -> MUX B(0) -->
-  <path class="wire" d="M450,425 L560,425 L560,518 L620,518"/>
-  <text class="lbl" x="470" y="418">rD2</text>
-  <!-- SEXT.ext -> MUX B(1) -->
-  <path class="wire" d="M450,555 L540,555 L540,583 L620,583"/>
-  <text class="lbl" x="470" y="548">ext</text>
+  <!-- ===== MUX A/B -> ALU ===== -->
+  <path class="dp" d="M998,512 H1055"/>
+  <path class="dp" d="M998,648 H1055"/>
 
-  <!-- MUX A -> ALU.a -->
-  <path class="wire" d="M660,425 L720,425 L720,468"/>
-  <text class="lbl" x="672" y="418">a</text>
-  <!-- MUX B -> ALU.b -->
-  <path class="wire" d="M660,545 L700,545 L700,486 L720,486"/>
-  <text class="lbl" x="672" y="500">b</text>
+  <!-- ===== WB -> RF.wD ===== -->
+  <path class="dp" d="M635,654 H720 V638 H760"/>
+  <text class="bit" x="690" y="672" text-anchor="middle">wD</text>
 
-  <!-- ALU.c -> MREQ (addr) -->
-  <path class="wire" d="M870,445 L1000,445"/>
-  <text class="lbl" x="900" y="438">c=addr</text>
-  <!-- RF.rD2 -> MREQ (wdata) -->
-  <path class="wire" d="M450,440 L520,440 L520,610 L960,610 L960,470 L1000,470"/>
-  <text class="lbl" x="700" y="604">rf_rd2 (存储写数据)</text>
-  <!-- MREQ <-> Data_RAM -->
-  <path class="wire" d="M1070,490 L1070,520"/>
-  <text class="lbl" x="1078" y="512">req</text>
-  <!-- Data_RAM -> MEXT -->
-  <path class="wire" d="M1070,590 L1070,620"/>
-  <text class="lbl" x="1078" y="612">rdata</text>
+  <!-- ===== ALU.c distribution (rail x=1200) ===== -->
+  <path class="dpl" d="M1165,550 H1200"/>
+  <circle class="dot" cx="1200" cy="550" r="3.5"/>
+  <text class="bit" x="1183" y="543" text-anchor="middle">c</text>
+  <path class="dp" d="M1200,550 V292 H1320"/>
+  <path class="dp" d="M1200,550 V566 H1320"/>
+  <text class="bit" x="1270" y="560" text-anchor="middle">1:0</text>
+  <path class="dp" d="M1200,550 V925 H55 V622 H130"/>
+  <path class="dp" d="M1200,550 V950 H555 V602 H595"/>
 
-  <!-- WB MUX inputs -->
-  <!-- ALU.c -> WB -->
-  <path class="wire" d="M870,410 L1240,410"/>
-  <text class="lbl" x="1150" y="404">ALU.c</text>
-  <!-- NPC.pc4 -> WB -->
-  <path class="wire" d="M150,390 L230,390 L230,720 L1210,720 L1210,450 L1240,450"/>
-  <text class="lbl" x="1150" y="444">pc4</text>
-  <!-- SEXT.ext -> WB -->
-  <path class="wire" d="M450,575 L500,575 L500,640 L1190,640 L1190,490 L1240,490"/>
-  <text class="lbl" x="1150" y="484">ext</text>
-  <!-- MEXT.ext -> WB -->
-  <path class="wire" d="M1140,655 L1170,655 L1170,530 L1240,530"/>
-  <text class="lbl" x="1150" y="524">MEXT.ext</text>
+  <!-- ===== ALU.br -> NPC.br ===== -->
+  <path class="dp" d="M1165,598 H1240 V900 H70 V558 H130"/>
+  <text class="bit" x="1210" y="614">br</text>
 
-  <!-- WB MUX -> RF.wD -->
-  <path class="wire" d="M1290,480 L1330,480 L1330,830 L280,830 L280,466 L300,466"/>
-  <text class="lbl" x="800" y="824">wD (写回寄存器堆)</text>
+  <!-- ===== MREQ <-> Data_RAM ===== -->
+  <path class="dp" d="M1520,192 H1590"/>
+  <path class="dp" d="M1520,230 H1590"/>
+  <path class="dp" d="M1520,292 H1590"/>
+  <path class="dp" d="M1520,342 H1590"/>
 
-  <!-- Controller control signals (dashed) -->
-  <path class="cwire" d="M300,175 L270,175 L270,395 L300,395"/>
-  <path class="cwire" d="M415,190 L415,205 L465,205 L465,520"/>
-  <path class="cwire" d="M530,155 L700,155 L700,395"/>
-  <path class="cwire" d="M530,140 L640,140 L640,375"/>
-  <text class="clbl" x="545" y="135">控制信号 (虚线)</text>
+  <!-- ===== Data_RAM 读数据 -> MEXT.din ===== -->
+  <path class="dp" d="M1800,524 H1520"/>
+  <!-- ===== MEXT.ext -> WB in3 ===== -->
+  <path class="dp" d="M1520,604 V975 H495 V692 H595"/>
+  <!-- ============ CONTROL SIGNALS (red dashed) ============ -->
+  <!-- sext_op -> SEXT.op  (lane x=1035 down then back left along y=773) -->
+  <path class="ct" d="M1000,100 H1035 V773 H920"/>
+  <text class="csig" x="1041" y="118">sext_op</text>
 
-  <!-- legend -->
-  <rect x="40" y="855" width="18" height="12" class="comp"/>
-  <text class="port" x="64" y="865">运算/寄存器部件</text>
-  <rect x="200" y="855" width="18" height="12" class="mem"/>
-  <text class="port" x="224" y="865">存储/访存部件</text>
-  <polygon class="mux" points="360,855 378,860 378,867 360,867"/>
-  <text class="port" x="384" y="865">多路选择器 MUX</text>
-  <rect x="520" y="855" width="18" height="12" class="ctl"/>
-  <text class="port" x="544" y="865">控制器</text>
-  <line x1="640" y1="861" x2="675" y2="861" class="wire"/>
-  <text class="port" x="682" y="865">数据通路</text>
-  <line x1="800" y1="861" x2="835" y2="861" class="cwire"/>
-  <text class="port" x="842" y="865">控制信号</text>
+  <!-- npc_op -> NPC.op  (lane x=1022 -> bottom y=790 -> up to NPC) -->
+  <path class="ct" d="M1000,126 H1022 V790 H115 V526 H130"/>
+  <text class="csig" x="1028" y="140">npc_op</text>
+
+  <!-- alu_op -> ALU.op  (short) -->
+  <path class="ct" d="M1000,156 H1090 V500 H1090"/>
+  <text class="csig" x="1006" y="150">alu_op</text>
+
+  <!-- alua_sel -> MUX A top -->
+  <path class="ct" d="M1000,182 H1048 V452 H979 V462"/>
+  <text class="csig" x="1006" y="176">alua_sel</text>
+
+  <!-- alub_sel -> MUX B bottom -->
+  <path class="ct" d="M1000,208 H1060 V708 H979 V698"/>
+  <text class="csig" x="1006" y="202">alub_sel</text>
+
+  <!-- ram_r_op -> MREQ.ram_rop + MEXT.op (rail x=1268) -->
+  <path class="ct" d="M1000,234 H1268 V192 H1320"/>
+  <circle class="dot" cx="1268" cy="234" r="3.5"/>
+  <path class="ct" d="M1268,234 V524 H1320"/>
+  <text class="csig" x="1006" y="228">ram_r_op</text>
+
+  <!-- ram_w_op -> MREQ.ram_wop -->
+  <path class="ct" d="M1000,260 H1250 V230 H1320"/>
+  <text class="csig" x="1006" y="254">ram_w_op</text>
+
+  <!-- rf_wsel -> WB mux select (down from controller, left lane x=560) -->
+  <path class="ct" d="M760,322 V400 H560 V654 H595"/>
+  <text class="csig" x="620" y="396" text-anchor="middle">rf_wsel</text>
+
+  <!-- rf_we -> RF.we -->
+  <path class="ct" d="M862,322 V602 H760"/>
+  <text class="csig" x="868" y="340">rf_we</text>
 </svg>
